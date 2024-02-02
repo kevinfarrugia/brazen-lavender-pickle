@@ -29,6 +29,13 @@ fastify.register(require("@fastify/cookie"), {
 
 function addJunk(reply) {
   reply.header("Referrer-Policy", "no-referrer");
+  
+  reply.setCookie("foo", "bar", {
+    httpOnly: true,
+    sameSite: "none",
+    secure: true,
+  });
+  
   return reply;
 }
 
