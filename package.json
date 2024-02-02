@@ -12,7 +12,8 @@
     "@fastify/view": "^7.1.0",
     "@fastify/static": "^6.5.0",
     "@fastify/http-proxy": "^8.4.0",
-    "@fastify/reply-from": "^8.3.1"
+    "@fastify/reply-from": "^8.3.1",
+    "@fastify/cookie": "^9.3.1"
   },
   "engines": {
     "node": "14.x"

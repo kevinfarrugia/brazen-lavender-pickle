@@ -10,17 +10,8 @@ html {
 }
 
 body {
-  margin: 0;
-  font-family: monospace;
+  font-family: sans-serif;
   line-height: 1.5;
   background-color: #f8f9fa;
   color: #3c4043;
-}
-
-div {
-  padding: 1rem;
-}
-
-p {
-  font-family: "Open Sans", monospace;
 }
