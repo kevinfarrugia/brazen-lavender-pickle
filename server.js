@@ -27,15 +27,16 @@ fastify.register(require("@fastify/cookie"), {
   parseOptions: {},
 });
 
+function addJunk(reply) {
+  reply.header("Referrer-Policy", "no-referrer");
+  return reply;
+}
+
 fastify.get("/", function (request, reply) {
   let params = {};
 
   reply.view("/src/pages/index.hbs", params);
-  reply.setCookie("foo", "bar", {
-    httpOnly: true,
-    sameSite: "none",
-    secure: true,
-  });
+  addJunk(reply);
 
   return reply;
 });
@@ -44,6 +45,7 @@ fastify.get("/2", function (request, reply) {
   let params = {};
 
   reply.view("/src/pages/index-2.hbs", params);
+  addJunk(reply);
 
   return reply;
 });
@@ -52,6 +54,7 @@ fastify.get("/3", function (request, reply) {
   let params = {};
 
   reply.view("/src/pages/index-3.hbs", params);
+  addJunk(reply);
 
   return reply;
 });
@@ -60,6 +63,16 @@ fastify.get("/4", function (request, reply) {
   let params = {};
 
   reply.view("/src/pages/index-4.hbs", params);
+  addJunk(reply);
+
+  return reply;
+});
+
+fastify.get("/5", function (request, reply) {
+  let params = {};
+
+  reply.view("/src/pages/index-5.hbs", params);
+  addJunk(reply);
 
   return reply;
 });
